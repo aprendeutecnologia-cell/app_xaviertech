@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XavierTech — Tecnologia para você</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a href="#" class="logo" onclick="showView('home');return false;">
+      <span class="logo-mark">X</span> XavierTech
+    </a>
+    <nav class="menu">
+      <a href="#" data-view="home">Loja</a>
+      <a href="#" data-view="cart">Carrinho <span id="cartCount" class="badge">0</span></a>
+      <a href="#" data-view="orders">Meus Pedidos</a>
+      <a href="#" data-view="admin" id="adminLink" style="display:none">Admin</a>
+    </nav>
+    <div class="auth-area" id="authArea">
+      <button class="btn btn-outline" onclick="openAuth('login')">Entrar</button>
+      <button class="btn btn-primary" onclick="openAuth('register')">Cadastrar</button>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="app"></main>
+
+<!-- Modal Auth -->
+<div class="modal-backdrop" id="authModal" style="display:none">
+  <div class="modal">
+    <h2 id="authTitle">Entrar</h2>
+    <form id="authForm">
+      <div id="nameField" class="field" style="display:none">
+        <label>Nome completo</label>
+        <input type="text" id="authName" placeholder="Seu nome" />
+      </div>
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" id="authEmail" required placeholder="voce@email.com" />
+      </div>
+      <div class="field">
+        <label>Senha</label>
+        <input type="password" id="authPassword" required minlength="6" placeholder="Mínimo 6 caracteres" />
+      </div>
+      <div id="authError" class="error-msg" style="display:none"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-outline" onclick="closeAuth()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="authSubmit">Entrar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Produto (admin) -->
+<div class="modal-backdrop" id="productModal" style="display:none">
+  <div class="modal">
+    <h2 id="productTitle">Novo produto</h2>
+    <form id="productForm">
+      <input type="hidden" id="pId" />
+      <div class="field"><label>Nome</label><input id="pName" required /></div>
+      <div class="field"><label>Descrição</label><textarea id="pDescription" required rows="3"></textarea></div>
+      <div class="field"><label>Categoria</label><input id="pCategory" required /></div>
+      <div class="grid-2">
+        <div class="field"><label>Preço (R$)</label><input id="pPrice" type="number" step="0.01" min="0" required /></div>
+        <div class="field"><label>Estoque</label><input id="pStock" type="number" min="0" required /></div>
+      </div>
+      <div class="field"><label>URL da imagem</label><input id="pImage" placeholder="https://..." /></div>
+      <div id="productError" class="error-msg" style="display:none"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-outline" onclick="closeProduct()">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" style="display:none"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

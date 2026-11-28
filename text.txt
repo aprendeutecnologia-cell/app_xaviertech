@@ -1,0 +1,12 @@
+xaviertech/
+├── backend/
+│   ├── server.js          # API Express
+│   ├── db.js              # SQLite (better-sqlite3)
+│   ├── auth.js            # JWT + bcrypt
+│   ├── .env.example
+│   └── package.json
+└── frontend/
+    ├── index.html         # SPA (loja + admin)
+    ├── app.js             # Lógica + chamadas API
+    ├── style.css          # Design responsivo
+    └── (assets inline)
